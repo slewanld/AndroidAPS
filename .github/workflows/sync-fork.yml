@@ -1,0 +1,26 @@
+name: Sync fork
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-fork
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: Sync with nightscout/AndroidAPS
+    runs-on: ubuntu-latest
+    steps:
+      - name: Sync fork's default branch with upstream
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --method POST \
+            "repos/${{ github.repository }}/merge-upstream" \
+            --field branch=master
