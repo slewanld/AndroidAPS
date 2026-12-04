@@ -19,7 +19,7 @@ jobs:
     steps:
       - name: Sync fork's default branch with upstream
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.SYNC_TOKEN }}
         run: |
           gh api --method POST \
             "repos/${{ github.repository }}/merge-upstream" \
